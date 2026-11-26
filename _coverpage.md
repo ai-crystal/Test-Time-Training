@@ -2,10 +2,11 @@
 
 > 模型部署之后，还能不能继续学
 
-从分布漂移到测试时学习，覆盖视觉 TTT、测试时自适应与大模型 TTT 层。
+这套书讲测试时训练。核心问题只有一个：模型训练完成、部署上线之后，遇到没见过的输入、又没有标签可用，能不能靠输入本身继续调整自己。
 
 **Dr. Dezeming**　·　2026
 
-<a class="cover-read" href="#/books/beginner/README">开始阅读</a>
-
-<a class="cover-download" href="#/README">书目与下载</a>
+<p class="cover-links">
+<a href="#/books/beginner/README">开始阅读</a>
+<a href="#/README">书目与下载</a>
+</p>

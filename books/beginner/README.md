@@ -1,6 +1,6 @@
 # 入门篇
 
-> 从分布漂移到测试时学习，一张能看懂的全景地图
+> 从分布漂移讲到测试时学习，把几条路线分清楚
 
 模型部署之后遇到没见过的输入，权重能不能自己调一调。这本册子把这个问题的来龙去脉讲清楚：为什么静态模型会失效，测试时训练的基本骨架长什么样，视觉里的测试时自适应怎么演化，序列建模里的 TTT 层又是怎么把训练搬进网络结构的。
 
@@ -8,7 +8,7 @@
 
 共 11 章 · 43 页
 
-[从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/test-time-training-beginner.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
+[从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v1-beginner.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
 ## 目录
 
@@ -27,7 +27,7 @@
 
 ### 附录
 
-- [术语中英对照](appendix/glossary.md)
+- [附录　术语中英对照](appendix/glossary.md)
 
 ---
 

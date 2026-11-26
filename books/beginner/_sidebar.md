@@ -16,6 +16,6 @@
 - [第 11 章　全景地图与进阶路线](/books/beginner/chapters/ch11.md)
 
 - **附录**
-  - [术语中英对照](/books/beginner/appendix/glossary.md)
+  - [附录　术语中英对照](/books/beginner/appendix/glossary.md)
 
-- [下载 PDF](/output/test-time-training-beginner.pdf ':ignore')
+- <a href="/output/v1-beginner.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>
