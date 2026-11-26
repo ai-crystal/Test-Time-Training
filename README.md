@@ -8,7 +8,7 @@
 
 作者：Dr. Dezeming　·　2026
 
-**在线阅读**：[在线阅读站](https://dezeming.github.io/test-time-training/)　·　**仓库**：[GitHub 仓库](https://github.com/Dezeming/test-time-training)
+**在线阅读**：[在线阅读站](https://ai-crystal.github.io/Test-Time-Training/)　·　**仓库**：[GitHub 仓库](https://github.com/ai-crystal/Test-Time-Training)
 
 ## 分册
 
