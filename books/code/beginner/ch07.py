@@ -1,0 +1,52 @@
+# -*- coding: utf-8 -*-
+"""第 7 章插图。"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+
+import diagram as dg
+
+OUT = dg.root() / "books" / "beginner" / "images" / "ch07"
+NL = "\n"
+
+
+def fig01() -> None:
+    fig, ax = dg.canvas(13.0, 7.6)
+
+    # 序列
+    dg.text(ax, 11, 82, "输入序列", size=8.4, color=dg.GREY)
+    for i in range(3):
+        y = 68 - i * 14
+        ax.add_patch(Rectangle((4, y - 5.5), 13, 11, facecolor=dg.BLUE_BG,
+                               edgecolor=dg.BLUE, lw=0.8, zorder=3))
+        dg.text(ax, 10.5, y, "x" + str(i + 1), size=8.4, color=dg.BLUE)
+        dg.arrow(ax, (17.5, y), (27.5, 61.5), color=dg.LINE, lw=0.8)
+
+    dg.box(ax, 40, 62, 22, 17, NL.join(["内层模型", "f(W)"]), fc=dg.PURPLE_BG,
+           ec=dg.PURPLE, tc=dg.PURPLE, size=9.2, bold=True)
+    dg.box(ax, 72, 62, 15, 12, "输出 z", fc="white", ec=dg.LINE, size=9.0)
+    dg.arrow(ax, (51.2, 62), (64.2, 62), color=dg.GREY, lw=1.1, label="读",
+             lsize=8.6, loff=(0, 3.6))
+
+    dg.box(ax, 72, 24, 20, 12, NL.join(["重建式损失", "ℓ(f, x)"]),
+           fc=dg.ORANGE_BG, ec=dg.ORANGE, tc=dg.ORANGE, size=8.6)
+    dg.arrow(ax, (72, 55.6), (72, 30.6), color=dg.ORANGE, lw=1.0)
+
+    dg.box(ax, 40, 24, 20, 12, NL.join(["更新快速权重", "W ← W − η g"]),
+           fc=dg.GREEN_BG, ec=dg.GREEN, tc=dg.GREEN, size=8.6)
+    dg.arrow(ax, (61.8, 24), (50.2, 24), color=dg.GREEN, lw=1.0)
+    dg.arrow(ax, (40, 30.4), (40, 53.2), color=dg.GREEN, lw=1.1,
+             ls=(0, (4, 2.5)), label="写", lsize=8.6, loff=(-3.4, 0))
+
+    dg.text(ax, 40, 8, "快速权重就是这一层的记忆，随 token 逐个更新", size=8.4,
+            color=dg.GREY)
+
+    dg.save(fig, OUT / "fig01.png")
+
+
+if __name__ == "__main__":
+    fig01()

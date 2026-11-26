@@ -1,0 +1,14 @@
+{
+  "id": "beginner",
+  "no": "01",
+  "series": "测试时训练技术",
+  "title": "入门篇",
+  "subtitle": "从分布漂移到测试时学习，一张能看懂的全景地图",
+  "pdf": "test-time-training-beginner.pdf",
+  "author": "Dr. Dezeming",
+  "year": "2026",
+  "accent": "#2E6BB0",
+  "accent_soft": "#EDF3FB",
+  "toc_depth": 2,
+  "keywords": ["test-time training", "test-time adaptation", "distribution shift", "深度学习"]
+}

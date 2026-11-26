@@ -1,0 +1,18 @@
+{
+  "cover": {"image": "cover-beginner.jpg"},
+  "sections": [
+    {"type": "front", "file": "front/preface.md"},
+    {"type": "chapter", "no": 1, "file": "chapters/ch01.md"},
+    {"type": "chapter", "no": 2, "file": "chapters/ch02.md"},
+    {"type": "chapter", "no": 3, "file": "chapters/ch03.md"},
+    {"type": "chapter", "no": 4, "file": "chapters/ch04.md"},
+    {"type": "chapter", "no": 5, "file": "chapters/ch05.md"},
+    {"type": "chapter", "no": 6, "file": "chapters/ch06.md"},
+    {"type": "chapter", "no": 7, "file": "chapters/ch07.md"},
+    {"type": "chapter", "no": 8, "file": "chapters/ch08.md"},
+    {"type": "chapter", "no": 9, "file": "chapters/ch09.md"},
+    {"type": "chapter", "no": 10, "file": "chapters/ch10.md"},
+    {"type": "chapter", "no": 11, "file": "chapters/ch11.md"},
+    {"type": "appendix", "file": "appendix/glossary.md"}
+  ]
+}

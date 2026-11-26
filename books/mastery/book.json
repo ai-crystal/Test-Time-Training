@@ -1,0 +1,14 @@
+{
+  "id": "mastery",
+  "no": "02",
+  "series": "测试时训练技术",
+  "title": "精通篇",
+  "subtitle": "目标函数、稳定性与工程实现",
+  "pdf": "test-time-training-mastery.pdf",
+  "author": "Dr. Dezeming",
+  "year": "2026",
+  "accent": "#6A4FA3",
+  "accent_soft": "#F2EEFA",
+  "toc_depth": 2,
+  "keywords": ["test-time training", "test-time adaptation", "entropy minimization", "TTT layers"]
+}

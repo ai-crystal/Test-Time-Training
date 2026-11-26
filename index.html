@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>测试时训练技术 · Dr. Dezeming</title>
+  <meta name="description" content="从分布漂移到测试时学习，覆盖视觉 TTT、测试时自适应与大模型 TTT 层">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/themes/vue.css">
+  <style>
+    :root {
+      --theme-color: #2E6BB0;
+      --base-font-family: "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+      --heading-font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+    .sidebar { font-size: 14px; }
+    .markdown-section { max-width: 820px; }
+    .markdown-section h1, .markdown-section h2, .markdown-section h3 { letter-spacing: 0.2px; }
+    .markdown-section img { display: block; margin: 1.2rem auto; max-width: 100%;
+      border-radius: 3px; }
+    .markdown-section table { display: table; width: 100%; }
+    .markdown-section code { font-family: Consolas, "Noto Sans SC", monospace; }
+    .cover-read, .cover-download {
+      display: inline-block; padding: 8px 20px; margin: 8px 6px 0 0;
+      border: 1px solid var(--theme-color); border-radius: 22px;
+      color: var(--theme-color); text-decoration: none; font-size: 15px;
+      font-family: var(--heading-font-family);
+    }
+    .cover-download { border-color: #94a3b8; color: #64748b; }
+    .cover-read:hover, .cover-download:hover { opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <div id="app">加载中……</div>
+  <script>
+    // 图片相对路径修正：正文从站点根渲染，需把 ./ ../ 规范为站点绝对路径
+    window.$docsify = {
+      name: '测试时训练技术',
+      repo: '',
+      themeColor: '#2E6BB0',
+      homepage: 'README.md',
+      loadSidebar: true,
+      coverpage: true,
+      relativePath: true,
+      subMaxLevel: 2,
+      maxLevel: 3,
+      auto2top: true,
+      search: {
+        maxAge: 86400000,
+        paths: 'auto',
+        placeholder: '搜索',
+        noData: '没有找到结果',
+        depth: 3
+      },
+      pagination: {
+        previousText: '上一节',
+        nextText: '下一节',
+        crossChapter: true
+      },
+      copyCode: { buttonText: '复制', errorText: '复制失败', successText: '已复制' },
+      plugins: [
+        function (hook) {
+          hook.beforeEach(function (md) {
+            var route = decodeURI(location.hash.replace(/^#\/?/, '').split('?')[0]);
+            if (!route || /\/$/.test(route)) { route += 'README.md'; }
+            var dir = route.replace(/[^\/]*$/, '');
+            function normalize(dir, p) {
+              var stack = dir.split('/').filter(Boolean);
+              p.split('/').forEach(function (seg) {
+                if (seg === '..') { stack.pop(); }
+                else if (seg !== '.' && seg !== '') { stack.push(seg); }
+              });
+              return '/' + stack.join('/');
+            }
+            function isRel(p) {
+              return p && !/^(?:[a-z]+:)?\/\//i.test(p) && p.charAt(0) !== '/' &&
+                     p.charAt(0) !== '#' && p.charAt(0) !== 'data:';
+            }
+            md = md.replace(/(!\[[^\]]*\]\()([^)\s]+)/g, function (m, head, p) {
+              return isRel(p) ? head + normalize(dir, p) : m;
+            });
+            md = md.replace(/(<img[^>]*\ssrc=")([^"]+)(")/g, function (m, head, p, tail) {
+              return isRel(p) ? head + normalize(dir, p) + tail : m;
+            });
+            return md;
+          });
+        }
+      ],
+      markdown: {
+        smartypants: false,
+        breaks: false,
+        html: true
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination/dist/docsify-pagination.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code/dist/docsify-copy-code.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-katex@1/dist/docsify-katex.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-mermaid@2/dist/docsify-mermaid.js"></script>
+</body>
+</html>
