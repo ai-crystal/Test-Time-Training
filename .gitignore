@@ -3,3 +3,6 @@ _private/
 Thumbs.db
 *.aux
 *.log
+
+__pycache__/
+*.pyc
