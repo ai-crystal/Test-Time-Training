@@ -30,11 +30,11 @@ def fig01() -> None:
     for i in range(4):
         dg.arrow(ax, (xs[i] + 8.4, 68), (xs[i + 1] - 8.4, 68), color=dg.GREY, lw=1.0)
 
-    dg.arrow(ax, (71, 33), (50.5, 33), color=dg.BLUE, lw=0.9, rad=-0.22,
+    dg.arrow(ax, (71, 29), (50.5, 29), color=dg.BLUE, lw=0.9, rad=-0.16,
              ls=(0, (4, 2.5)))
-    dg.text(ax, 60.5, 20, "状态保留则进入下一批", size=8.2, color=dg.BLUE)
+    dg.text(ax, 60.5, 17, "状态保留则进入下一批", size=8.2, color=dg.BLUE)
 
-    dg.text(ax, 50.5, 7, "四者可以独立选择，组合决定方法的性格", size=8.4,
+    dg.text(ax, 50.5, 4, "四者可以独立选择，组合决定方法的性格", size=8.4,
             color=dg.GREY)
 
     dg.save(fig, OUT / "fig01.png")
