@@ -90,6 +90,79 @@ def fig02() -> None:
     dg.save(fig, OUT / "fig02.png")
 
 
+def fig03() -> None:
+    fig, ax = dg.canvas(13.0, 8.4)
+
+    x0, w, y0, h = 13.0, 34.0, 18.0, 52.0
+
+    def px(t):
+        return x0 + t * w
+
+    def py(v):
+        return y0 + v * h
+
+    dg.line(ax, (x0, y0), (x0 + w, y0), color=dg.LINE, lw=1.0)
+    dg.line(ax, (x0, y0), (x0, y0 + h), color=dg.LINE, lw=1.0)
+    for t, lab in ((0.0, "0"), (0.5, "0.5"), (1.0, "1")):
+        dg.line(ax, (px(t), y0), (px(t), y0 - 1.4), color=dg.LINE, lw=0.9)
+        dg.text(ax, px(t), y0 - 4.6, lab, size=8.0, color=dg.GREY)
+    for v, lab in ((0.0, "0"), (0.5, "0.5"), (1.0, "1")):
+        dg.line(ax, (x0, py(v)), (x0 - 1.4, py(v)), color=dg.LINE, lw=0.9)
+        dg.text(ax, x0 - 3.0, py(v), lab, size=8.0, color=dg.GREY, ha="right")
+    dg.text(ax, x0 + w / 2, 8.0, "偏移强度", size=8.4, color=dg.GREY)
+    dg.text(ax, 5.2, y0 + h / 2, "归一化数值", size=8.4, color=dg.GREY, rotate=90)
+
+    ts = np.linspace(0.0, 1.0, 200)
+    risk = 1.0 / (1.0 + np.exp(-9.0 * (ts - 0.52)))
+    risk = (risk - risk[0]) / (risk[-1] - risk[0])
+    curves = (
+        (0.86 * ts, dg.GREEN, "Wasserstein 距离"),
+        (0.60 * ts ** 2, dg.BLUE, "MMD 平方"),
+        (0.95 * ts ** 4, dg.PURPLE, "KL 散度"),
+    )
+    for vs, color, _ in curves:
+        ax.plot(px(ts), py(vs), color=color, lw=1.5, zorder=3)
+    ax.plot(px(ts), py(risk), color=dg.RED, lw=1.5, ls=(0, (4, 2.5)), zorder=3)
+
+    for i, (_, color, name) in enumerate(curves):
+        yy = 90.0 - i * 4.6
+        dg.line(ax, (14.0, yy), (19.0, yy), color=color, lw=1.8)
+        dg.text(ax, 20.2, yy, name, size=8.2, color=dg.INK, ha="left")
+    yy = 90.0 - 3 * 4.6
+    dg.line(ax, (14.0, yy), (19.0, yy), color=dg.RED, lw=1.8, ls=(0, (4, 2.5)))
+    dg.text(ax, 20.2, yy, "真实风险（看不到）", size=8.2, color=dg.RED,
+            ha="left")
+
+    # 右：四个场景的排序对照
+    gx0, gw, gy0, gh = 57.0, 39.0, 18.0, 52.0
+    dg.line(ax, (gx0, gy0), (gx0 + gw, gy0), color=dg.LINE, lw=1.0)
+    dg.text(ax, gx0 + gw / 2, 8.0, "四个部署场景", size=8.4, color=dg.GREY)
+
+    cases = (("A", 0.35, 0.18), ("B", 0.82, 0.30), ("C", 0.58, 0.86),
+             ("D", 0.92, 0.44))
+    step = gw / 4.0
+    for i, (name, metric, rk) in enumerate(cases):
+        cx = gx0 + step * (i + 0.5)
+        for dx, val, color in ((-2.3, metric, dg.BLUE), (2.3, rk, dg.RED)):
+            top = gy0 + val * gh
+            dg.box(ax, cx + dx, (gy0 + top) / 2, 3.8, top - gy0, fc=color,
+                   ec=color, radius=0.6, lw=0.6)
+            dg.text(ax, cx + dx, top + 3.4, "%.2f" % val, size=7.8, color=color)
+        dg.text(ax, cx, gy0 - 4.6, name, size=8.4, color=dg.INK)
+
+    dg.line(ax, (59.0, 76.0), (64.0, 76.0), color=dg.BLUE, lw=1.8)
+    dg.text(ax, 65.2, 76.0, "度量值", size=8.2, color=dg.INK, ha="left")
+    dg.line(ax, (78.0, 76.0), (83.0, 76.0), color=dg.RED, lw=1.8)
+    dg.text(ax, 84.2, 76.0, "风险差距", size=8.2, color=dg.INK, ha="left")
+
+    dg.text(ax, gx0 + gw / 2, 85.0, "度量排序不等于风险排序", size=9.2,
+            color=dg.INK, bold=True)
+
+    ax.set_ylim(4.5, 93.5)
+    dg.save(fig, OUT / "fig03.png")
+
+
 if __name__ == "__main__":
     fig01()
     fig02()
+    fig03()

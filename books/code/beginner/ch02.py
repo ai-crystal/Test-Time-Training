@@ -113,6 +113,102 @@ def fig02() -> None:
     dg.save(fig, OUT / "fig02.png")
 
 
+def fig03() -> None:
+    fig, ax = dg.canvas(13.0, 8.0)
+
+    def panel(x0, y0, w, h, xticks, yticks, xlab, ylab, xmax=1.0, ymax=1.0,
+              yfmt="%.1f"):
+        dg.line(ax, (x0, y0), (x0 + w, y0), color=dg.LINE, lw=1.0)
+        dg.line(ax, (x0, y0), (x0, y0 + h), color=dg.LINE, lw=1.0)
+        for t in xticks:
+            xx = x0 + w * t / xmax
+            dg.line(ax, (xx, y0), (xx, y0 - 1.3), color=dg.LINE, lw=0.9)
+            dg.text(ax, xx, y0 - 4.4, "%g" % t, size=8.0, color=dg.GREY)
+        for v in yticks:
+            yy = y0 + h * v / ymax
+            dg.line(ax, (x0, yy), (x0 - 1.3, yy), color=dg.LINE, lw=0.9)
+            dg.text(ax, x0 - 2.9, yy, yfmt % v, size=8.0, color=dg.GREY, ha="right")
+        dg.text(ax, x0 + w / 2, 7.5, xlab, size=8.4, color=dg.GREY)
+        dg.text(ax, x0 - 9.6, y0 + h / 2, ylab, size=8.4, color=dg.GREY, rotate=90)
+        return (lambda x: x0 + w * x / xmax), (lambda v: y0 + h * v / ymax)
+
+    # 左：不同曲率方向上的残余偏差随步数衰减
+    x0, y0, w, h = 14.0, 20.0, 33.0, 52.0
+    fx, fy = panel(x0, y0, w, h, (0, 5, 10, 15, 20), (0.0, 0.5, 1.0),
+                   "更新步数", "残余比例", xmax=20.0, ymax=1.0)
+    ks = np.arange(0, 21)
+    items = ((1.0, dg.RED, "大曲率"), (0.3, dg.BLUE, "中等曲率"),
+             (0.05, dg.GREEN, "小曲率"))
+    for lam, color, _ in items:
+        ys = np.clip((1.0 - lam) ** ks, 0, 1)
+        ax.plot(fx(ks), fy(ys), color=color, lw=1.5, zorder=3,
+                marker="o", ms=2.0, mfc=color, mec=color)
+    for i, (_, color, name) in enumerate(items):
+        yy = 68.0 - i * 4.4
+        dg.line(ax, (x0 + 16.0, yy), (x0 + 20.0, yy), color=color, lw=1.6)
+        dg.text(ax, x0 + 21.0, yy, name, size=8.2, color=dg.INK, ha="left")
+
+    # 右：一步之后的残余随步长的变化，两个曲率方向各占一半
+    gx0, gy0, gw, gh = 60.0, 20.0, 32.0, 52.0
+    gx, gy = panel(gx0, gy0, gw, gh, (0, 1, 2), (0.0, 0.5, 1.0),
+                   "步长与最优步长之比", "一步后残余", xmax=2.2, ymax=1.15)
+    eta = np.linspace(0.0, 2.05, 240)
+    res = np.sqrt(0.5 * (1 - eta) ** 2 + 0.5 * (1 - 0.05 * eta) ** 2)
+    ax.plot(gx(eta), gy(res), color=dg.BLUE, lw=1.6, zorder=3)
+    dg.line(ax, (gx(1.0), gy0), (gx(1.0), gy(0.66)), color=dg.GREY, lw=0.9,
+            ls=(0, (3, 2.5)))
+    dg.text(ax, gx(1.0) + 0.8, gy(0.26), "最优步长", size=8.2, color=dg.GREY, ha="left")
+    dg.line(ax, (gx(2.0), gy0), (gx(2.0), gy(1.02)), color=dg.RED, lw=0.9,
+            ls=(0, (3, 2.5)))
+    dg.text(ax, gx(1.48), gy(1.10), "两倍处发散", size=8.2, color=dg.RED)
+
+    dg.text(ax, 30.5, 84.0, "曲率决定衰减速度", size=9.2, color=dg.INK, bold=True)
+    dg.text(ax, 76.0, 84.0, "步长过大则振荡发散", size=9.2, color=dg.INK, bold=True)
+    ax.set_ylim(3.0, 90.0)
+    dg.save(fig, OUT / "fig03.png")
+
+
+def fig04() -> None:
+    fig, ax = dg.canvas(13.0, 7.2)
+
+    cx_a, cx_b, cy_a, cy_b = 22.0, 60.0, 46.0, 78.0
+    bw, bh = 30.0, 15.0
+
+    dg.box(ax, cx_a, cy_b, bw, bh,
+           NL.join(["偏移输入", "多数类样本占优"]), fc=dg.BLUE_BG, ec=dg.BLUE,
+           tc=dg.BLUE, size=8.8)
+    dg.box(ax, cx_b, cy_b, bw, bh,
+           NL.join(["预测偏向", "训练时的多数类"]), fc=dg.RED_BG, ec=dg.RED,
+           tc=dg.RED, size=8.8)
+    dg.box(ax, cx_b, cy_a, bw, bh,
+           NL.join(["熵下降", "低熵样本权重更大"]), fc=dg.ORANGE_BG,
+           ec=dg.ORANGE, tc=dg.ORANGE, size=8.8)
+    dg.box(ax, cx_a, cy_a, bw, bh,
+           NL.join(["少数类被拉走", "预测频率更偏"]), fc=dg.PURPLE_BG,
+           ec=dg.PURPLE, tc=dg.PURPLE, size=8.8)
+
+    dg.arrow(ax, (cx_a + bw / 2 + 0.8, cy_b), (cx_b - bw / 2 - 0.8, cy_b),
+             color=dg.GREY, lw=1.1, mut=8)
+    dg.arrow(ax, (cx_b, cy_b - bh / 2 - 0.8), (cx_b, cy_a + bh / 2 + 0.8),
+             color=dg.GREY, lw=1.1, mut=8)
+    dg.arrow(ax, (cx_b - bw / 2 - 0.8, cy_a), (cx_a + bw / 2 + 0.8, cy_a),
+             color=dg.GREY, lw=1.1, mut=8)
+    dg.arrow(ax, (cx_a, cy_a + bh / 2 + 0.8), (cx_a, cy_b - bh / 2 - 0.8),
+             color=dg.GREY, lw=1.1, mut=8)
+
+    dg.text(ax, 41.0, 34.0, "每转一圈，类别频率更偏一截", size=8.6,
+            color=dg.GREY)
+
+    dg.box(ax, 50.0, 20.0, 84.0, 11.0,
+           "打断点　筛选低熵样本　约束批内类别　定期回滚", fc=dg.GREEN_BG,
+           ec=dg.GREEN, tc=dg.GREEN, size=8.4)
+
+    ax.set_ylim(12.0, 89.0)
+    dg.save(fig, OUT / "fig04.png")
+
+
 if __name__ == "__main__":
     fig01()
     fig02()
+    fig03()
+    fig04()

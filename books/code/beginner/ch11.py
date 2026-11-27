@@ -42,5 +42,54 @@ def fig01() -> None:
     dg.save(fig, OUT / "fig01.png")
 
 
+def fig02() -> None:
+    fig, ax = dg.canvas(13.0, 9.6)
+
+    cols = (
+        (38, dg.GREEN, "视觉自适应"),
+        (62, dg.PURPLE, "序列结构"),
+        (86, dg.BLUE, "大模型"),
+    )
+
+    dg.box(ax, 62, 95.5, 66, 6.0, "部署后遇到没见过的输入，或者上下文变长",
+           fc=dg.BLUE_BG, ec=dg.BLUE, tc=dg.BLUE, size=9.0, bold=True)
+
+    dg.line(ax, (38, 91.4), (86, 91.4), color=dg.LINE, lw=0.9)
+    dg.line(ax, (62, 92.5), (62, 91.4), color=dg.LINE, lw=0.9)
+    dg.line(ax, (38, 91.4), (38, 90.4), color=dg.LINE, lw=0.9)
+    dg.line(ax, (86, 91.4), (86, 90.4), color=dg.LINE, lw=0.9)
+
+    for x, color, name in cols:
+        dg.text(ax, x, 88.6, name, size=8.8, color=color, bold=True)
+
+    rows = (
+        (79.5, "问题", ("输入分布变了", "上下文太长", "要吸收新信息")),
+        (63.0, "改动", ("统计量与\n仿射参数", "层内快速权重", "部分权重与检索")),
+        (46.5, "目标", ("熵与伪标签", "重建或\n下一 token", "下一 token 预测")),
+        (30.0, "代价", ("崩溃与\n顺序敏感", "串行依赖\n与显存", "反传开销\n与延迟")),
+    )
+    for y, label, texts in rows:
+        dg.text(ax, 22, y, label, size=8.8, color=dg.GREY, ha="right", bold=True)
+        for (x, color, _), t in zip(cols, texts):
+            dg.box(ax, x, y, 22, 11.5, t, fc="white", ec=color, tc=dg.INK, size=8.4)
+
+    dg.text(ax, 22, 12, "代表方法", size=8.8, color=dg.GREY, ha="right", bold=True)
+    methods = (
+        "AdaBN 2016\nTENT 2020\nEATA 2022",
+        "TTT 层 2024\nTitans 2024\nLaCT 2025",
+        "TTT-NN 2023\nTTT-E2E 2025\n原地更新 2026",
+    )
+    for (x, color, _), t in zip(cols, methods):
+        dg.box(ax, x, 12, 22, 17, t, fc="white", ec=color, tc=color, size=8.4,
+               ls="--")
+
+    for x, color, _ in cols:
+        for y0, y1 in ((73.6, 69.0), (57.2, 52.4), (40.7, 35.9), (24.1, 20.8)):
+            dg.arrow(ax, (x, y0), (x, y1), color=color, lw=0.9, rad=0.0)
+
+    dg.save(fig, OUT / "fig02.png")
+
+
 if __name__ == "__main__":
     fig01()
+    fig02()

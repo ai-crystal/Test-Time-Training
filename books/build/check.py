@@ -76,8 +76,14 @@ def check_markdown(path: Path) -> None:
     check_fences(text, rel)
 
     raw_lines = text.split("\n")
+    in_fence = False
     for i, line in enumerate(raw_lines, 1):
         s = line.strip()
+        if s.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
         if s.startswith("#"):
             check_heading(s, rel, i)
 

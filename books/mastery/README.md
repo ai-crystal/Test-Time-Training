@@ -6,7 +6,7 @@
 
 读这一册需要一点线性代数与概率的基础，公式不多，但每一处都值得跟着推一遍。
 
-共 12 章 · 43 页
+共 12 章 · 211 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v2-mastery.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 

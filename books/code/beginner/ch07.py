@@ -48,5 +48,43 @@ def fig01() -> None:
     dg.save(fig, OUT / "fig01.png")
 
 
+
+
+def fig02() -> None:
+    """线性注意力与 TTT 层的计算图对照。"""
+    fig, ax = dg.canvas(13.0, 7.8)
+
+    dg.text(ax, 4, 94, "线性注意力", size=9.6, color=dg.BLUE, bold=True, ha="left")
+    dg.text(ax, 55, 94, "TTT 层", size=9.6, color=dg.PURPLE, bold=True, ha="left")
+
+    # 左列
+    dg.box(ax, 25, 82, 24, 9, "键值 K, V", fc=dg.BLUE_BG, ec=dg.BLUE, size=9.0)
+    dg.arrow(ax, (25, 77.2), (25, 68.6), color=dg.BLUE, lw=1.0)
+    dg.box(ax, 25, 62, 30, 11, NL.join(["W = K^T V", "一次矩阵乘"]),
+           fc="white", ec=dg.BLUE, tc=dg.BLUE, size=8.8)
+    dg.arrow(ax, (25, 56.2), (25, 47.6), color=dg.BLUE, lw=1.0)
+    dg.box(ax, 25, 41, 26, 11, NL.join(["O = Q W", "查表"]),
+           fc="white", ec=dg.BLUE, tc=dg.BLUE, size=8.8)
+
+    # 右列
+    dg.box(ax, 76, 82, 24, 9, "键值 K, V", fc=dg.PURPLE_BG, ec=dg.PURPLE, size=9.0)
+    dg.arrow(ax, (76, 77.2), (76, 68.6), color=dg.PURPLE, lw=1.0)
+    dg.box(ax, 76, 62, 34, 11, NL.join(["g = grad L(fW(K), V)", "W ← W − η g"]),
+           fc="white", ec=dg.PURPLE, tc=dg.PURPLE, size=8.6)
+    dg.arrow(ax, (76, 56.2), (76, 47.6), color=dg.PURPLE, lw=1.0)
+    dg.box(ax, 76, 41, 30, 11, NL.join(["O = fW(Q)", "前向，不再更新"]),
+           fc="white", ec=dg.PURPLE, tc=dg.PURPLE, size=8.6)
+
+    dg.line(ax, (48.5, 92), (48.5, 36), color="#E2E8F0", lw=0.8, ls=(0, (4, 3)))
+    dg.text(ax, 25, 27, "W 是键值的瞬时外积和", size=8.6, color=dg.GREY)
+    dg.text(ax, 76, 27, "W 是内层模型训练后的参数", size=8.6, color=dg.GREY)
+    dg.text(ax, 76, 21, "每块重复一次，更新后的 W 传给下一块", size=8.4, color=dg.GREY)
+    dg.text(ax, 50, 12, "两条通路形状相同，中间那一步的算子不同", size=8.6,
+            color=dg.GREY, style="italic")
+
+    dg.save(fig, OUT / "fig02.png")
+
+
 if __name__ == "__main__":
     fig01()
+    fig02()

@@ -51,5 +51,38 @@ def fig01() -> None:
     dg.save(fig, OUT / "fig01.png")
 
 
+
+
+def fig02() -> None:
+    fig, ax = dg.canvas(13.0, 9.2)
+    NL = "\n"
+
+    rows = (
+        (82, "2019", "双头 ＋ 旋转", dg.BLUE, dg.BLUE_BG,
+         NL.join(["训练　两个头共享主干", "旋转预测　四个角度"]),
+         NL.join(["测试　更新整条主干", "每样本走一步梯度"])),
+        (54, "2021", "TTT++", dg.PURPLE, dg.PURPLE_BG,
+         NL.join(["训练　双头＋存源域", "特征均值与协方差"]),
+         NL.join(["测试　主干更新", "外加特征分布对齐"])),
+        (26, "2020 起", "单头适配", dg.GREEN, dg.GREEN_BG,
+         NL.join(["训练　完全不动", "只保留原始权重"]),
+         NL.join(["测试　只更新归一化", "层的仿射参数"])),
+    )
+
+    for y, year, name, color, bg, left, right in rows:
+        dg.group(ax, 50, y, 94, 24, fc="#FCFDFE", ec="#D7DEE7")
+        dg.text(ax, 12, y + 3.0, year, size=8.4, color=dg.GREY, style="italic")
+        dg.text(ax, 12, y - 3.2, name, size=8.8, color=color, bold=True)
+        dg.box(ax, 40, y, 32, 14, left, fc="white", ec="#DCE3EB", size=8.4)
+        dg.box(ax, 79, y, 30, 14, right, fc=bg, ec=color, tc=color, size=8.4)
+        dg.arrow(ax, (56.8, y), (63.4, y), color=dg.LINE, lw=1.0)
+
+    dg.text(ax, 50, 6, "越往下，训练侧的准备越少，测试侧能改的范围也越小",
+            size=8.4, color=dg.GREY, style="italic")
+
+    dg.save(fig, OUT / "fig02.png")
+
+
 if __name__ == "__main__":
     fig01()
+    fig02()

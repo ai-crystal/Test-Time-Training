@@ -86,6 +86,35 @@ def fig02() -> None:
     dg.save(fig, OUT / "fig02.png")
 
 
+def fig03() -> None:
+    fig, ax = dg.canvas(13.0, 7.0)
+
+    cols = (
+        (17, dg.BLUE, dg.BLUE_BG, "逐样本",
+         ("一个样本 x", "复制权重后更新", "预测后还原参数"), "样本之间没有记忆"),
+        (50, dg.ORANGE, dg.ORANGE_BG, "在线",
+         ("一个批 x_t", "承接上批后更新", "预测后保留状态"), "参数沿数据流单向传递"),
+        (83, dg.GREEN, dg.GREEN_BG, "离线",
+         ("整个测试集", "扫一遍求全局量", "多遍优化后预测"), "可以回看，包括未来样本"),
+    )
+    ys = (80, 55, 30)
+
+    for x, c, bg, title, labels, note in cols:
+        dg.group(ax, x, 53, 30, 86)
+        dg.text(ax, x, 90, title, size=9.6, color=c, bold=True)
+        for y, t in zip(ys, labels):
+            dg.box(ax, x, y, 24, 12, t, fc=bg, ec=c, tc=dg.INK, size=8.2)
+        dg.arrow(ax, (x, ys[0] - 6.0), (x, ys[1] + 6.0), color=c, lw=1.0)
+        dg.arrow(ax, (x, ys[1] - 6.0), (x, ys[2] + 6.0), color=c, lw=1.0)
+        dg.text(ax, x, 17, note, size=7.6, color=dg.GREY)
+
+    dg.text(ax, 50, 4, "三种协议允许的信息量依次增加，数字不能横向比较", size=7.8,
+            color=dg.INK)
+
+    dg.save(fig, OUT / "fig03.png")
+
+
 if __name__ == "__main__":
     fig01()
     fig02()
+    fig03()

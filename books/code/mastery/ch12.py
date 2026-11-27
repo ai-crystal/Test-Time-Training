@@ -39,5 +39,48 @@ def fig01() -> None:
     dg.save(fig, OUT / "fig01.png")
 
 
+def fig02() -> None:
+    fig, ax = dg.canvas(13.0, 9.2)
+
+    cols = (
+        ("什么时候更新", 15, dg.GREEN, dg.GREEN_BG,
+         "偏移信号与" + NL + "难样本难分",
+         "反馈延迟与" + NL + "决策频率错位",
+         "双样本检验" + NL + "非平稳决策"),
+        ("更新多少", 37, dg.GREEN, dg.GREEN_BG,
+         "预算与" + NL + "有效样本量",
+         "稳定但" + NL + "不涨点",
+         "PAC-Bayes 界" + NL + "谱半径估计"),
+        ("安全与可控", 59, dg.PURPLE, dg.PURPLE_BG,
+         "子空间归因" + NL + "不稳定",
+         "在线安全约束" + NL + "测不全",
+         "梯度投影" + NL + "影子模型"),
+        ("统一评测", 81, dg.PURPLE, dg.PURPLE_BG,
+         "偏移强度" + NL + "跨域不可标定",
+         "预算单位" + NL + "不统一",
+         "损失增量标定" + NL + "oracle 上界"),
+    )
+
+    for name, x, color, bg, s1, s2, tool in cols:
+        dg.box(ax, x, 89, 20, 9, name, fc=bg, ec=color, tc=color, size=8.6,
+               bold=True)
+        dg.box(ax, x, 68, 20, 14, s1, fc="white", ec=color, tc=dg.INK,
+               size=7.4)
+        dg.box(ax, x, 47, 20, 14, s2, fc="white", ec=color, tc=dg.INK,
+               size=7.4)
+        dg.box(ax, x, 24, 20, 14, tool, fc=dg.ORANGE_BG, ec=dg.ORANGE,
+               tc=dg.ORANGE, size=7.4)
+        dg.arrow(ax, (x, 60.6), (x, 54.4), color=color, lw=0.8, mut=6)
+        dg.arrow(ax, (x, 39.6), (x, 31.4), color=color, lw=0.8, mut=6)
+
+    dg.text(ax, 50, 79.8, "上方是方向，中间两格是子问题，下方橙色格是各自最缺的工具",
+            size=7.6, color=dg.GREY)
+    dg.text(ax, 50, 7, "通用工具可以共享，各自最缺的那一件几乎不重叠",
+            size=8.0, color=dg.GREY)
+
+    dg.save(fig, OUT / "fig02.png")
+
+
 if __name__ == "__main__":
     fig01()
+    fig02()

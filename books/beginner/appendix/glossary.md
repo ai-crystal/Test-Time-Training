@@ -1,54 +1,99 @@
 # 附录　术语中英对照
 
+表里的中文是本书统一用法，英文是文献里最常见的写法。同一个概念在不同论文里可能有三四种叫法，这里只收最通行的一种。四张表按概念的位置分组，先问题与设定，再方法与机制，然后结构与训练，最后评测与统计。
+
 ### 问题与设定
 
-| 中文 | 英文 | 一句话说明 |
+| 中文 | 英文 | 说明 |
 | --- | --- | --- |
-| 分布偏移 | distribution shift | 测试数据与训练数据不来自同一分布 |
-| 协变量偏移 | covariate shift | 输入分布变，条件分布不变 |
-| 标签偏移 | label shift | 类别比例变，类条件分布不变 |
-| 概念偏移 | concept shift | 输入到标签的映射本身变了 |
-| 独立同分布假设 | i.i.d. assumption | 训练与测试样本同分布且互相独立 |
-| 域泛化 | domain generalization | 训练阶段就让模型对未知域鲁棒 |
-| 领域自适应 | domain adaptation | 用目标域数据调整模型 |
-| 测试时自适应 | test-time adaptation | 部署后用无标签数据调整模型 |
-| 测试时训练 | test-time training | 部署后构造损失并做梯度更新 |
-| 测试时计算 | test-time compute | 推理阶段多花算力，不改参数 |
-| 持续学习 | continual learning | 学新任务时不忘旧任务 |
-| 元学习 | meta-learning | 训练阶段模拟测试阶段的更新 |
+| 分布偏移 | distribution shift | 测试数据与训练数据不来自同一分布，三种基本形态是协变量偏移、标签偏移与概念偏移。 |
+| 协变量偏移 | covariate shift | 输入分布变而条件分布不变，图像变了，图像与标签的关系没变。 |
+| 标签偏移 | label shift | 类别比例变而类条件分布不变，典型场景是筛查任务里阳性率随季节波动。 |
+| 概念偏移 | concept shift | 输入到标签的映射本身变了，同样的输入在新场景里应该得到不同答案。 |
+| 独立同分布假设 | i.i.d. assumption | 训练与测试样本同分布且互相独立，深度学习的泛化理论几乎都建立在这条假设上。 |
+| 域泛化 | domain generalization | 只用源域训练，目标是部署到任何未见域都不掉点，部署后不做任何调整。 |
+| 领域自适应 | domain adaptation | 允许使用目标域的无标签数据，在部署前或部署中缩小源域与目标域的分布差。 |
+| 无监督域自适应 | unsupervised domain adaptation | 目标域只有输入没有标签，主流做法是对齐特征分布或者给目标域打伪标签。 |
+| 测试时自适应 | test-time adaptation | 部署后用无标签数据调整模型，包含不做梯度更新的方法，范围比测试时训练宽。 |
+| 测试时训练 | test-time training | 部署后构造损失、计算梯度、更新参数的做法的总称，2019 年的工作确立了这一形式。 |
+| 完全测试时自适应 | fully test-time adaptation | 连源数据都拿不到，只有模型权重与无标签输入，可选目标因此只剩输出端构造的那几类。 |
+| 测试时计算 | test-time compute | 推理阶段多花算力换性能，参数不变，与测试时训练的分界是有没有梯度落到参数上。 |
+| 持续学习 | continual learning | 关心学新任务时不忘旧任务，通常假设新任务有标签，这一点与测试时训练不同。 |
+| 元学习 | meta-learning | 在训练阶段模拟测试阶段的更新，为模型准备一个容易被快速调整的初始化。 |
+| 源域 | source domain | 模型训练时所在的分布，测试时自适应里通常假设它只能以统计量或权重的形式保留。 |
+| 目标域 | target domain | 部署后数据所在的分布，它的标签在测试时不可见，是一切方法的约束来源。 |
+| 数据流 | data stream | 按时间顺序到达、不能随机访问的样本序列，是在线协议的输入形态。 |
+| 场景切换 | scene switch | 数据流的分布在一段时间后整体变化，切换点前后是持续适应最容易失效的位置。 |
 
 ### 方法与机制
 
-| 中文 | 英文 | 一句话说明 |
+| 中文 | 英文 | 说明 |
 | --- | --- | --- |
-| 自监督学习 | self-supervised learning | 用数据自身构造标签 |
-| 代理任务 | pretext task | 为学习表征而人为设计的任务 |
-| 熵最小化 | entropy minimization | 让预测分布更尖锐 |
-| 信息最大化 | information maximization | 单个样本自信且整体类别均衡 |
-| 伪标签 | pseudo label | 用模型自身的高置信预测当标签 |
-| 教师学生 | teacher-student | 用慢速更新的教师稳定学生 |
-| 指数滑动平均 | exponential moving average | 参数的慢速累积 |
-| 锐度感知最小化 | sharpness-aware minimization | 避开对扰动敏感的平坦度差的解 |
-| 崩溃 | collapse | 预测塌到少数类别、性能持续下降 |
-| 逐样本适应 | episodic adaptation | 每个样本单独更新，用完即弃 |
-| 持续适应 | continual adaptation | 保留状态，跨样本累积 |
-| 在线协议 | online protocol | 数据流式到达，逐条预测 |
-| 离线协议 | offline protocol | 整批数据可用，可多遍遍历 |
+| 自监督学习 | self-supervised learning | 用数据自身构造标签，不需要人工标注，是测试时损失的主要来源。 |
+| 代理任务 | pretext task | 为学习表征而人为设计的任务，旋转预测、拼图、着色都属于这一类。 |
+| 旋转预测 | rotation prediction | 把图像旋转若干角度让模型判断角度，梯度对朝向与结构敏感，对纹理变化不敏感。 |
+| 熵最小化 | entropy minimization | 把每个样本预测分布的熵当损失，效果相当于把决策边界推离数据密集的区域。 |
+| 边缘熵 | marginal entropy | 对同一样本的多份增强预测取平均后再算熵，方差比单次预测小，代价是多算几次前向。 |
+| 信息最大化 | information maximization | 单样本熵最小化加整批边缘熵最大化，前者要求自信，后者要求类别均衡。 |
+| 伪标签 | pseudo label | 把模型的高置信预测当标签，风险是早期的错误预测会被后续更新不断放大。 |
+| 教师学生 | teacher-student | 学生用伪标签更新，教师用学生参数的慢速平均更新，用慢变量压住快变量的抖动。 |
+| 指数滑动平均 | exponential moving average | 参数按固定比例缓慢累积的副本，提供一条低成本的历史轨迹。 |
+| 锐度感知最小化 | sharpness-aware minimization | 更新时不只看当前点的损失，还看邻域的最大损失，避开对扰动极敏感的解。 |
+| 崩溃 | collapse | 预测塌到少数类别、性能持续下降且不可逆，退化解与误差累积是两条主要路径。 |
+| 逐样本适应 | episodic adaptation | 每个样本单独更新，用完即弃，天然抗场景切换，代价是按样本计的反向传播。 |
+| 持续适应 | continual adaptation | 跨样本保留状态，开销被摊薄，错误也会被一起累积。 |
+| 特征对齐 | feature alignment | 把测试时的特征分布往训练时保存的统计量上拉，用来抵消更新造成的漂移。 |
+| 分布对齐 | distribution alignment | 用源域的类别先验给测试批的预测重新加权，压住类别比例的偏移。 |
+| 随机恢复 | stochastic restoration | 以很小的概率把一部分参数换回初始值，防止模型在漂移的路上越走越远。 |
+| 样本筛选 | sample selection | 只在低损失、低熵、梯度范数正常的样本上更新，把噪声与离群点挡在门外。 |
+| 增强平均 | augmentation averaging | 对同一样本做多种增强，用平均预测降低方差，常与伪标签一起使用。 |
+| 提示微调 | prompt tuning | 只训练拼在输入前面的可学习向量，主干冻结，适合参数规模巨大的模型。 |
+| 惊讶度 | surprise | 记忆模块里用来衡量信息是否值得写入的量，通常取记忆损失对输入的梯度范数。 |
+| 验证器筛选 | verifier selection | 用单独的模型给生成的候选打分，只让高分样本参与更新，替代分类任务里的置信度筛选。 |
+| 最近邻检索 | nearest neighbor retrieval | 从语料里取出与当前输入相似的文本，用来构造训练样本或者直接拼进上下文。 |
 
 ### 结构与训练
 
-| 中文 | 英文 | 一句话说明 |
+| 中文 | 英文 | 说明 |
 | --- | --- | --- |
-| 快速权重 | fast weights | 推理时被更新的那份参数 |
-| 内层模型 | inner model | TTT 层里被训练的小模型 |
-| 内循环 | inner loop | 在层内对快速权重的更新 |
-| 外循环 | outer loop | 用任务损失训练整个模型 |
-| 块更新 | chunk update | 按块而非按 token 做一次更新 |
-| 线性注意力 | linear attention | 复杂度随长度线性增长的注意力 |
-| 状态空间模型 | state space model | 用递归状态压缩历史的序列模型 |
-| 低秩适配 | low-rank adaptation | 用两个小矩阵的乘积近似参数增量 |
-| 批归一化 | batch normalization | 用批统计量归一化特征 |
-| 仿射参数 | affine parameters | 归一化层的缩放与平移 |
-| 重建目标 | reconstruction objective | 恢复被遮挡或加噪的输入 |
-| 下一 token 预测 | next-token prediction | 语言模型的自回归目标 |
-| 上下文压缩 | context compression | 把长上下文写进权重或状态 |
+| 快速权重 | fast weights | 推理时被更新的那份参数，随输入改写，作用类似循环网络的隐状态。 |
+| 内层模型 | inner model | TTT 层里被训练的小模型，它的参数就是快速权重。 |
+| 内循环 | inner loop | 在层内对快速权重做的更新，通常是一步或几步梯度下降。 |
+| 外循环 | outer loop | 用任务损失训练整个模型，反向传播要穿过内循环里的更新步骤。 |
+| 块更新 | chunk update | 按块而非按 token 做一次更新，块越大并行度越高，块内的因果依赖越弱。 |
+| 线性注意力 | linear attention | 把注意力写成状态累加的形式，复杂度随序列长度线性增长。 |
+| 增量规则 | delta rule | 用目标值与当前预测之差去修正权重，是 TTT 线性内层加平方损失时的解析形式。 |
+| 状态空间模型 | state space model | 用递归状态压缩历史的序列模型，与 TTT 层在复杂度上属于同一类。 |
+| 门控线性注意力 | gated linear attention | 在线性注意力上加门控，控制历史信息的保留与丢弃比例。 |
+| 双头结构 | two-head architecture | 分类头与自监督头共享主干，保证两个任务的梯度落在同一份表征上。 |
+| 低秩适配 | low-rank adaptation | 用两个小矩阵的乘积近似参数增量，参数量常为原层的千分之一量级。 |
+| 批归一化 | batch normalization | 用批统计量归一化特征，同时记录训练时的均值方差供推理时使用。 |
+| 仿射参数 | affine parameters | 归一化层的缩放与平移，每个通道两个标量，是测试时自适应最常放开的部分。 |
+| 重建目标 | reconstruction objective | 恢复被遮挡或加噪的输入，标签来自输入自身，容易退化成邻域插值。 |
+| 下一 token 预测 | next-token prediction | 语言模型的自回归目标，与推理时的实际任务一致，是判断目标是否对齐的基准。 |
+| 上下文压缩 | context compression | 把长上下文写进权重或固定大小的状态，使推理成本与上下文长度解耦。 |
+| 记忆模块 | memory module | 与注意力并存的长期记忆，写入靠梯度，规则里通常含惊讶度、动量与衰减。 |
+| 共享记忆 | shared memory | 所有层读写同一份快速权重，记忆沿时间与深度两个方向递归。 |
+| 滑动窗口注意力 | sliding window attention | 只注意最近一段上下文，配合测试时更新可以覆盖任意长的历史。 |
+| 元初始化 | meta-learned initialization | 用元学习准备一个适合在测试时被快速调整的初始权重。 |
+| 梯度检查点 | gradient checkpointing | 丢弃中间激活、反向时重算，用算力换显存，是长上下文训练常用手段。 |
+| 混合精度 | mixed precision | 前向与反向用半精度、主权重用单精度，降低显存占用并提高吞吐。 |
+
+### 评测与统计
+
+| 中文 | 英文 | 说明 |
+| --- | --- | --- |
+| 在线协议 | online protocol | 数据一条一条到达，每条立刻预测，用完即丢或保留状态，最接近真实部署。 |
+| 离线协议 | offline protocol | 整批测试数据可用，可以多遍遍历与按类平衡组批，结果通常最乐观。 |
+| 持续协议 | continual protocol | 数据流连续但分布会切换，测的是切换后的恢复速度与恢复过程中的遗忘。 |
+| 数据顺序 | data order | 在线设定下样本的到达次序，同一批数据换个顺序结果可能差出几个点。 |
+| 滑动窗口准确率 | sliding-window accuracy | 用最近一段样本的平均准确率描述轨迹，比整体准确率更能暴露崩溃。 |
+| 图像腐蚀基准 | corruption benchmark | 按多种腐蚀与多个严重程度生成分布外数据，偏移可控且可重复。 |
+| 图像渲染基准 | rendering benchmark | 用素描、油画、卡通等风格图像测外观与纹理上的偏移。 |
+| 自然对抗样本 | natural adversarial examples | 人容易判对而模型容易判错的真实图像，测的是模型的脆弱性而不是统计变化。 |
+| 长上下文检索 | long-context retrieval | 在长文档里找到并利用指定信息，用来检验上下文压缩有没有丢掉细节。 |
+| 批依赖 | batch dependency | 在线方法的性能随批大小显著变化，是很多方法在真实数据流上失效的原因。 |
+| 超参敏感性 | hyperparameter sensitivity | 在线场景没有验证集，方法效果对学习率与阈值极敏感且难以调优。 |
+| 重置基线 | resetting baseline | 每隔固定步数把参数恢复初始值，极简却在长序列上常与复杂方法打平。 |
+| 吞吐与延迟 | throughput and latency | 单位时间处理的样本数与单条请求的响应时间，测试时训练的两项硬约束。 |
+| 峰值显存 | peak memory | 训练与推理过程中显存占用的最大值，决定批大小、块大小与能否多卡并行。 |

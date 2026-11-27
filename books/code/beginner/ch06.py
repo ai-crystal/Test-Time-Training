@@ -40,5 +40,39 @@ def fig01() -> None:
     dg.save(fig, OUT / "fig01.png")
 
 
+
+
+def fig02() -> None:
+    fig, ax = dg.canvas(13.0, 8.8)
+
+    dg.line(ax, (16, 14), (88, 14), color=dg.LINE, lw=1.0)
+    dg.line(ax, (16, 14), (16, 88), color=dg.LINE, lw=1.0)
+    dg.arrow(ax, (88, 14), (95, 14), color=dg.LINE, lw=1.0, shrink=0)
+    dg.arrow(ax, (16, 88), (16, 95), color=dg.LINE, lw=1.0, shrink=0)
+
+    dg.text(ax, 53, 6, "可改动的东西：从少到多", size=8.4, color=dg.GREY)
+    dg.text(ax, 8, 52, "约束强度：从弱到强", size=8.4, color=dg.GREY, rotate=90)
+
+    dg.text(ax, 33, 88, "改得少，管得严", size=8.2, color="#8B96A5", style="italic")
+    dg.text(ax, 78, 20, "改得多，管得松", size=8.2, color="#8B96A5", style="italic")
+
+    pts = (
+        (26, 18, "重估统计量", dg.GREEN),
+        (41, 23, "TENT", dg.BLUE),
+        (34, 46, "DeYO", dg.BLUE),
+        (47, 62, "EATA", dg.BLUE),
+        (53, 80, "SAR", dg.BLUE),
+        (64, 33, "SHOT", dg.PURPLE),
+        (84, 65, "CoTTA", dg.PURPLE),
+    )
+    for x, y, name, color in pts:
+        ax.plot([x], [y], "o", markersize=7.5, color=color, zorder=6,
+                markeredgecolor="white", markeredgewidth=1.0)
+        dg.text(ax, x, y + 6.4, name, size=8.4, color=color, bold=True)
+
+    dg.save(fig, OUT / "fig02.png")
+
+
 if __name__ == "__main__":
     fig01()
+    fig02()

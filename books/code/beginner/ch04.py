@@ -47,5 +47,41 @@ def fig01() -> None:
     dg.save(fig, OUT / "fig01.png")
 
 
+def fig02() -> None:
+    fig, ax = dg.canvas(13.0, 7.4)
+
+    dg.box(ax, 50, 93, 30, 9, "预测", fc="white", ec=dg.GREY, tc=dg.INK, size=8.6)
+    dg.box(ax, 50, 79, 40, 10, "主任务头（冻结）", fc="white", ec=dg.GREY, size=8.6)
+    dg.box(ax, 50, 62, 54, 13, "共享表征", fc=dg.PURPLE_BG, ec=dg.PURPLE,
+           tc=dg.PURPLE, size=9.2, bold=True)
+    dg.box(ax, 50, 14, 34, 10, "测试输入 x", fc="white", ec=dg.GREY, size=8.6)
+
+    cols = (
+        (16, dg.BLUE, dg.BLUE_BG, "变换预测"),
+        (38, dg.ORANGE, dg.ORANGE_BG, "遮蔽重建"),
+        (60, dg.GREEN, dg.GREEN_BG, "扰动一致"),
+        (82, dg.RED, dg.RED_BG, "伪标签"),
+    )
+    for x, c, bg, name in cols:
+        dg.box(ax, x, 41, 19, 13, name, fc=bg, ec=c, tc=c, size=8.6, bold=True)
+        dg.arrow(ax, (x, 47.5), (x, 55.5), color=c, lw=0.9)
+        rad = 0.14 if x < 50 else -0.14
+        dg.arrow(ax, (50, 19), (x, 32), color=dg.LINE, lw=0.9, rad=rad, shrink=0.5)
+
+    dg.arrow(ax, (50, 68.5), (50, 74), color=dg.GREY, lw=0.9)
+    dg.arrow(ax, (50, 84), (50, 88.5), color=dg.GREY, lw=0.9)
+
+    # 旁路：目标只改低层统计量，梯度绕开语义部分
+    dg.line(ax, (82, 47.5), (93, 47.5), color=dg.RED, lw=0.9, ls=(0, (4, 2.5)))
+    dg.line(ax, (93, 47.5), (93, 79), color=dg.RED, lw=0.9, ls=(0, (4, 2.5)))
+    dg.arrow(ax, (93, 79), (70.5, 79), color=dg.RED, lw=0.9, ls=(0, (4, 2.5)))
+    dg.text(ax, 88.5, 62, "旁路", size=7.6, color=dg.RED, rotate=90)
+
+    dg.text(ax, 50, 4, "梯度必须经过共享表征，才可能迁移到主任务", size=7.8, color=dg.INK)
+
+    dg.save(fig, OUT / "fig02.png")
+
+
 if __name__ == "__main__":
     fig01()
+    fig02()

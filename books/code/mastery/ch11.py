@@ -47,5 +47,43 @@ def fig01() -> None:
     dg.save(fig, OUT / "fig01.png")
 
 
+def fig02() -> None:
+    fig, ax = dg.canvas(13.0, 8.4)
+
+    cols = (("到达", 39), ("重置", 51), ("预热", 63), ("多域", 75))
+    for name, x in cols:
+        dg.text(ax, x, 92, name, size=8.0, color=dg.INK, bold=True)
+    dg.text(ax, 89.5, 92, "宽松度", size=8.0, color=dg.INK, bold=True)
+    dg.text(ax, 15, 92, "协议组合", size=8.0, color=dg.INK, bold=True)
+
+    rows = (
+        ("逐样本 批=1", "1", "是", "否", "否", 1, dg.GREY, "white"),
+        ("在线批 64 重置", "64", "是", "否", "否", 4, dg.GREY, "white"),
+        ("在线批 64 不重置", "64", "否", "否", "否", 6, dg.BLUE, dg.BLUE_BG),
+        ("离线全集 预热", "全量", "是", "是", "是", 9, dg.GREY, "white"),
+        ("离线全集 标签选模", "全量", "是", "是", "是", 15, dg.RED, dg.RED_BG),
+    )
+
+    ys = (76, 62, 48, 34, 20)
+    for (label, a1, a2, a3, a4, bw, color, bg), y in zip(rows, ys):
+        dg.box(ax, 15, y, 26, 10, label, fc=bg, ec=color, tc=color, size=7.8)
+        for (val, (_, x)) in zip((a1, a2, a3, a4), cols):
+            dg.box(ax, x, y, 9.5, 10, val, fc="white", ec=color, tc=color,
+                   size=7.8)
+        dg.box(ax, 89.5, y, 15, 4.4, "", fc=dg.BG, ec="#D5DCE5", lw=0.6,
+               radius=0.9)
+        if bw:
+            dg.box(ax, 82 + bw / 2, y, bw, 4.4, "", fc=color, ec=color,
+                   lw=0.6, radius=0.9, zorder=3)
+
+    dg.text(ax, 89.5, 13.6, "不可比", size=7.2, color=dg.RED)
+    dg.text(ax, 50, 6.5,
+            "自上而下逐行放宽；格子填得越满，数字越好看，横向可比性越差",
+            size=8.0, color=dg.GREY)
+
+    dg.save(fig, OUT / "fig02.png")
+
+
 if __name__ == "__main__":
     fig01()
+    fig02()

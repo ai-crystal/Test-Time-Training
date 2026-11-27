@@ -55,5 +55,61 @@ def fig01() -> None:
     dg.save(fig, OUT / "fig01.png")
 
 
+
+
+def fig02() -> None:
+    """滑动窗口评估的时间轴。"""
+    fig, ax = dg.canvas(13.0, 8.2)
+
+    def to_y(acc):
+        return 56 + (acc - 55) / 30 * 32
+
+    xs = np.linspace(12, 94, 300)
+    acc = 62 + 14 * (1 - np.exp(-(xs - 12) / 38)) - 6 / (1 + np.exp(-(xs - 62) / 3))
+    ys = to_y(acc)
+
+    dg.text(ax, 12, 94, "窗口准确率", size=8.2, color=dg.GREY, ha="left")
+    dg.text(ax, 92, 94, "示意", size=8.0, color=dg.GREY, style="italic", ha="right")
+
+    for a, lab in ((60, "60%"), (70, "70%"), (80, "80%")):
+        dg.line(ax, (12, to_y(a)), (94, to_y(a)), color="#EDF0F4", lw=0.8)
+        dg.text(ax, 11, to_y(a), lab, size=7.6, color=dg.GREY, ha="right")
+
+    ax.plot(xs, ys, color=dg.BLUE, lw=1.6, zorder=4)
+
+    # 样本流轴
+    dg.arrow(ax, (12, 46), (96, 46), color=dg.LINE, lw=1.0, mut=8)
+    for x in np.arange(12, 94.1, 3.2):
+        color = dg.BLUE if x < 62 else dg.ORANGE
+        dg.line(ax, (x, 42.5), (x, 46), color=color, lw=1.6)
+    dg.text(ax, 34, 50.5, "段一", size=8.0, color=dg.BLUE)
+    dg.text(ax, 80, 50.5, "段二，分布已切换", size=8.0, color=dg.ORANGE)
+    dg.text(ax, 96, 39.5, "时间", size=7.8, color=dg.GREY, ha="right")
+
+    # 三个窗口位置，越靠右越新
+    wins = ((18, 38, False), (28, 48, False), (38, 58, True))
+    for x0, x1, cur in wins:
+        dg.box(ax, (x0 + x1) / 2, 34, x1 - x0, 9,
+               "最近 W 条" if cur else "",
+               fc=dg.BLUE_BG if cur else "white",
+               ec=dg.BLUE if cur else dg.LINE,
+               tc=dg.BLUE, size=7.8,
+               ls="-" if cur else (0, (3, 2.5)))
+        dg.line(ax, (x1, 38.8), (x1, to_y(np.interp(x1, xs, acc)) - 1.2),
+                color=dg.BLUE if cur else dg.LINE, lw=0.9, ls=(0, (2, 2)))
+        ax.plot([x1], [to_y(np.interp(x1, xs, acc))], "o", ms=3.2,
+                color=dg.BLUE, zorder=6)
+
+    dg.arrow(ax, (40, 17), (62, 17), color=dg.GREY, lw=1.0, rad=-0.16)
+    dg.text(ax, 51, 21, "随时间向右滑动", size=7.8, color=dg.GREY)
+
+    dg.text(ax, 68, 36, "虚线框是早先的窗口位置", size=8.2, color=dg.GREY, ha="left")
+    dg.text(ax, 68, 29.5, "读数等于窗口内命中数除以 W", size=8.2, color=dg.INK, ha="left")
+    dg.text(ax, 68, 23, "右端贴着当下，只反映近期表现", size=8.2, color=dg.GREY, ha="left")
+
+    dg.save(fig, OUT / "fig02.png")
+
+
 if __name__ == "__main__":
     fig01()
+    fig02()
