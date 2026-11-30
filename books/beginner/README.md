@@ -6,7 +6,7 @@
 
 读这本书不需要推导，只需要知道反向传播在做什么。每章配一张示意图，代码片段是可以直接跑的最小骨架。
 
-共 11 章 · 178 页
+共 11 章 · 216 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="https://ai-crystal.github.io/Test-Time-Training/output/v1-beginner.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 
