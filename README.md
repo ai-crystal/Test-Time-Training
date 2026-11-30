@@ -14,8 +14,8 @@
 
 | 册 | 书名 | 一句话 | 页数 | 在线阅读 | PDF |
 | --- | --- | --- | ---: | --- | --- |
-| 01 | [入门篇](books/beginner/README.md) | 从分布漂移讲到测试时学习，把几条路线分清楚 | 178 | [阅读](books/beginner/README.md) | <a href="output/v1-beginner.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
-| 02 | [精通篇](books/mastery/README.md) | 目标函数、稳定性与工程实现 | 211 | [阅读](books/mastery/README.md) | <a href="output/v2-mastery.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
+| 01 | [入门篇](books/beginner/README.md) | 从分布漂移讲到测试时学习，把几条路线分清楚 | 178 | [阅读](books/beginner/README.md) | <a href="https://ai-crystal.github.io/Test-Time-Training/output/v1-beginner.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
+| 02 | [精通篇](books/mastery/README.md) | 目标函数、稳定性与工程实现 | 211 | [阅读](books/mastery/README.md) | <a href="https://ai-crystal.github.io/Test-Time-Training/output/v2-mastery.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
 
 ## 怎么读
 
